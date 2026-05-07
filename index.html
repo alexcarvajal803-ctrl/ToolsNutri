@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTools</title>
+    <script src="CurvaEmbarazada.js"></script>
+    <script src="PatronesCrecimiento.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-neutral-950">
+
+    <!-- FONDO FLUIDO GLOBAL -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="bg-fluid-1"></div>
+        <div class="bg-fluid-2"></div>
+        <div class="bg-fluid-3"></div>
+    </div>
+
+    <!-- VISTA DE INICIO -->
+    <div id="view-index" class="relative flex min-h-screen items-center justify-center w-full transition-opacity duration-500 z-10">
+        <div class="relative z-10 flex flex-col items-center gap-6 px-4 animate-fade-in text-center">
+            <h1 class="text-5xl font-bold tracking-tight text-white md:text-7xl">
+                Nutri<span class="text-[#f59e0b]">Tools</span>
+            </h1>
+            <p class="max-w-md text-center text-lg text-neutral-400">Herramientas y Formulas Nutricionales</p>
+            <button onclick="navigateTo('dashboard')" class="mt-12 btn-liquid px-12 py-5 text-lg font-semibold text-white focus:outline-none">Iniciar</button>
+        </div>
+    </div>
+
+    <!-- VISTA DEL DASHBOARD -->
+    <div id="view-dashboard" class="hidden-view min-h-screen text-white p-6 md:p-12 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <header class="flex items-center justify-between mb-12 animate-fade-in">
+                <button onclick="navigateTo('index')" class="flex items-center gap-2 group hover:text-[#f59e0b] transition-colors focus:outline-none">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                    <span class="font-semibold tracking-wide text-sm uppercase">Back</span>
+                </button>
+                <div class="w-12 h-12 avatar-liquid flex items-center justify-center font-bold text-[#f59e0b] backdrop-blur-md">NT</div>
+            </header>
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 relative animate-fade-in" style="animation-delay: 0.1s;">
+                <h1 class="text-[4rem] md:text-[6rem] lg:text-[8rem] font-extrabold leading-[0.85] tracking-tighter">
+                    Herramientas<br/>de <span class="text-[#f59e0b]">nutricion</span><br/>avanzadas
+                </h1>
+                <div class="absolute right-0 top-0 md:relative md:top-auto md:right-auto mt-6 md:mt-0 w-32 h-32 md:w-48 md:h-48 flex items-center justify-center">
+                    <div class="w-full h-full animate-spin-slow">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <path id="circlePath" d="M 50, 50 m -40, 0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="none" />
+                            <text class="text-[11px] font-bold uppercase tracking-[0.2em]" fill="#f59e0b">
+                                <textPath href="#circlePath" startOffset="0%">&#8226; NUTRITOOLS &#8226; CALCULATOR &#8226; HEALTH &#8226;</textPath>
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i data-lucide="zap" class="w-8 h-8 md:w-10 md:h-10 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="border-y border-white/20 py-4 mb-8 flex items-center justify-between animate-fade-in" style="animation-delay: 0.2s;">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Catalogo</h2>
+                <div class="hidden md:flex gap-8 font-semibold select-none overflow-x-auto no-scrollbar">
+                    <span id="tab-clinica" onclick="switchTab('clinica')" class="text-[#f59e0b] cursor-pointer transition-colors">Clinica</span>
+                    <span id="tab-antropometrico" onclick="switchTab('antropometrico')" class="text-neutral-400 hover:text-white cursor-pointer transition-colors">Antropometrico</span>
+                    <span id="tab-pediatrico" onclick="switchTab('pediatrico')" class="text-neutral-400 hover:text-white cursor-pointer transition-colors">Pediatrico</span>
+                    <span id="tab-embarazadas" onclick="switchTab('embarazadas')" class="text-neutral-400 hover:text-white cursor-pointer transition-colors">Embarazadas</span>
+                </div>
+            </div>
+
+            <!-- CATALOGO CLINICA -->
+            <div id="grid-clinica" class="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in" style="animation-delay: 0.3s;">
+                <div onclick="navigateTo('oncologico')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="dna" class="w-8 h-8 text-[#f59e0b] drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors">Oncologico</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Soporte nutricional y requerimientos</p></div>
+                </div>
+                <div onclick="navigateTo('quemados')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="flame" class="w-8 h-8 text-[#f59e0b] drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors">Quemados</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Calculo de estres metabolico y fluidos</p></div>
+                </div>
+                <div onclick="navigateTo('ventilacion')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="wind" class="w-8 h-8 text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-3xl xl:text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors xl:leading-[1.1]">Ventilacion Mecanica</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Ajustes en paciente critico ventilado</p></div>
+                </div>
+                <div onclick="navigateTo('mifflin')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="activity" class="w-8 h-8 text-[#f59e0b] drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors">Mifflin St. Jeor</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Gasto energetico en reposo</p></div>
+                </div>
+                <div onclick="navigateTo('harris')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="heart-pulse" class="w-8 h-8 text-[#f59e0b] drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors">Harris-Benedict</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Gasto energetico basal (GEB)</p></div>
+                </div>
+            </div>
+
+            <!-- ANTROPOMETRICO -->
+            <div id="grid-antropometrico" class="hidden grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in" style="animation-delay: 0.1s;">
+                <div onclick="navigateTo('compcorp')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative hover:border-[#f59e0b]/30">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="ruler" class="w-8 h-8 text-[#f59e0b] drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-3xl xl:text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors xl:leading-[1.1]">Composicion Corporal</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">CMB, AMB, ABT y Area grasa braquial</p></div>
+                </div>
+                <div onclick="navigateTo('imc')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative hover:border-[#f59e0b]/30">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="scale" class="w-8 h-8 text-[#f59e0b] drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-3xl xl:text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors xl:leading-[1.1]">Calculo de IMC</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Indice de Masa Corporal (Adultos y Mayores)</p></div>
+                </div>
+                <div onclick="navigateTo('peso-ajustado')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative hover:border-[#f59e0b]/30">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="calculator" class="w-8 h-8 text-[#f59e0b] drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-3xl xl:text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors xl:leading-[1.1]">Peso Ajustado</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Calculo de peso ajustado por obesidad</p></div>
+                </div>
+                <div onclick="navigateTo('perdida-peso')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative hover:border-[#f59e0b]/30">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="trending-down" class="w-8 h-8 text-[#f59e0b] drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-3xl xl:text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors xl:leading-[1.1]">% Perdida Peso</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Calculo de porcentaje de perdida de peso</p></div>
+                </div>
+                <div onclick="navigateTo('talla-est')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative hover:border-[#f59e0b]/30 md:col-span-2">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="ruler" class="w-8 h-8 text-[#f59e0b] drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-3xl xl:text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors xl:leading-[1.1]">Talla Estimada</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Altura rodilla-talon (CAR)</p></div>
+                </div>
+            </div>
+
+            <!-- PEDIATRICO -->
+            <div id="grid-pediatrico" class="hidden grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in" style="animation-delay: 0.1s;">
+                <div onclick="navigateTo('pediatrico')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative hover:border-[#f59e0b]/30">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="baby" class="w-8 h-8 text-[#f59e0b] drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors">Calculo Z-Score</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Evaluacion antropometrica infantil</p></div>
+                </div>
+                <div onclick="navigateTo('pnac')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative hover:border-[#f59e0b]/30">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="package" class="w-8 h-8 text-[#f59e0b] drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-[#f59e0b]"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-4xl mb-2 tracking-tight group-hover:text-[#f59e0b] transition-colors">Entrega Producto PNAC</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-[#f59e0b]/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Calculo de tomas, cc y distribucion</p></div>
+                </div>
+            </div>
+
+            <!-- EMBARAZADAS -->
+            <div id="grid-embarazadas" class="hidden grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in" style="animation-delay: 0.1s;">
+                <div onclick="navigateTo('embarazadas')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative hover:border-rose-400/30">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="heart" class="w-8 h-8 text-rose-400 drop-shadow-[0_0_8px_rgba(251,113,133,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-rose-400"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-4xl mb-2 tracking-tight group-hover:text-rose-400 transition-colors">Diagnostico Nutricional</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-rose-400/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Curva de peso en embarazadas (IMC)</p></div>
+                </div>
+                <div onclick="navigateTo('embarazadas-inc')" class="glass-card-liquid p-8 cursor-pointer flex flex-col justify-between min-h-[300px] group relative hover:border-rose-400/30">
+                    <div class="flex justify-between items-start">
+                        <div class="w-16 h-16 avatar-liquid shadow-inner flex items-center justify-center"><i data-lucide="trending-up" class="w-8 h-8 text-rose-400 drop-shadow-[0_0_8px_rgba(251,113,133,0.5)]"></i></div>
+                        <i data-lucide="arrow-up-right" class="w-8 h-8 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 text-rose-400"></i>
+                    </div>
+                    <div class="mt-8 z-10"><h4 class="font-extrabold text-4xl mb-2 tracking-tight group-hover:text-rose-400 transition-colors">Incremento de Peso</h4><div class="w-full h-[1px] bg-white/10 my-4 group-hover:bg-rose-400/50 transition-colors"></div><p class="text-lg text-neutral-400 font-medium">Proyeccion y evaluacion semanal</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA: EN CONSTRUCCION -->
+    <div id="view-construccion" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20 flex items-center justify-center">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col items-center justify-center text-center animate-fade-in">
+            <div class="w-24 h-24 rounded-full bg-[#f59e0b]/20 border-2 border-[#f59e0b] flex items-center justify-center text-[#f59e0b] shadow-[0_0_30px_rgba(245,158,11,0.3)] mb-6"><i data-lucide="hammer" class="w-10 h-10"></i></div>
+            <h2 class="text-4xl font-extrabold tracking-tight mb-4">En Construccion</h2>
+            <p class="text-neutral-400 text-lg max-w-sm mb-10">Esta calculadora sera implementada en la siguiente fase de desarrollo.</p>
+            <button onclick="navigateTo('dashboard')" class="px-8 py-4 rounded-full bg-white/5 border border-white/10 text-white font-bold hover:bg-white/10 transition-colors focus:outline-none">VOLVER AL CATALOGO</button>
+        </div>
+    </div>
+
+    <!-- VISTA: MIFFLIN -->
+    <div id="view-mifflin" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Mifflin St. Jeor</h2><p class="text-xs text-[#f59e0b] font-bold tracking-[0.2em] uppercase">Adulto</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="activity" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-mifflin" onclick="switchFormTab('datos', 'mifflin')" class="flex-1 bg-[#f59e0b] text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-mifflin" onclick="switchFormTab('resultados', 'mifflin')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-mifflin" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="grid grid-cols-2 gap-4">
+                    <div id="btn-hombre-mifflin" onclick="selectGender('hombre', 'mifflin')" class="cursor-pointer bg-[#f59e0b] text-neutral-950 p-6 rounded-[2rem] flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] border border-[#f59e0b]"><i data-lucide="user" class="w-8 h-8"></i><span class="font-extrabold tracking-wide uppercase">Hombre</span></div>
+                    <div id="btn-mujer-mifflin" onclick="selectGender('mujer', 'mifflin')" class="cursor-pointer bg-neutral-900/60 border border-white/5 text-neutral-500 p-6 rounded-[2rem] flex flex-col items-center justify-center gap-3 transition-all hover:bg-neutral-800 hover:text-white backdrop-blur-md"><i data-lucide="user" class="w-8 h-8"></i><span class="font-bold tracking-wide uppercase">Mujer</span></div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Edad (Anos)</label><input type="number" id="mifflin-edad" placeholder="0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Peso (KG)</label><input type="number" id="mifflin-peso" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="col-span-2 bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Talla (CM)</label><input type="number" id="mifflin-talla" placeholder="0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                </div>
+                <button onclick="calcularMifflin()" class="w-full mt-8 bg-[#f59e0b] text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR</button>
+            </div>
+            <div id="content-resultados-mifflin" class="hidden flex-col items-center justify-center py-20 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: ONCOLOGICO -->
+    <div id="view-oncologico" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Oncologico</h2><p class="text-xs text-[#f59e0b] font-bold tracking-[0.2em] uppercase">Adulto</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="calculator" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-onco" onclick="switchFormTab('datos', 'onco')" class="flex-1 bg-[#f59e0b] text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-onco" onclick="switchFormTab('resultados', 'onco')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-onco" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Peso (KG)</label><input type="number" id="onco-peso" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                <div id="custom-select-wrapper" class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 transition-all relative z-40">
+                    <label class="text-xs font-bold text-[#f59e0b] mb-3 flex items-center gap-2 uppercase tracking-wider"><i data-lucide="activity" class="w-4 h-4"></i>Estado Nutricional</label>
+                    <div class="relative" id="custom-select-container">
+                        <button type="button" onclick="toggleDropdown('estado')" class="w-full bg-transparent text-xl font-bold text-white outline-none flex items-center justify-between cursor-pointer focus:outline-none"><span id="select-estado-text" class="text-neutral-500 text-left">Seleccione...</span><i data-lucide="chevron-down" id="select-estado-icon" class="w-6 h-6 text-neutral-400 transition-transform duration-300"></i></button>
+                        <ul id="select-estado-menu" class="w-full mt-4 bg-neutral-900/95 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 custom-scrollbar max-h-56 overflow-y-auto"></ul>
+                    </div>
+                    <div id="dynamic-kcal-container" class="hidden mt-6 animate-fade-in border-t border-white/5 pt-5 relative z-10">
+                        <p class="text-xs text-neutral-400 mb-3 uppercase tracking-wider font-bold">Rango Factorial (Kcal/kg/dia)</p>
+                        <div id="kcal-buttons" class="flex gap-3 overflow-x-auto pb-2 no-scrollbar"></div>
+                        <div id="estado-comment-box" class="mt-4 bg-[#f59e0b]/10 border border-[#f59e0b]/20 p-4 rounded-[1.25rem] flex items-start gap-3"><i data-lucide="info" class="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5"></i><p id="estado-comment-text" class="text-sm font-medium text-amber-100/90 leading-relaxed"></p></div>
+                    </div>
+                </div>
+                <button onclick="calcularOncologico()" class="w-full mt-8 bg-[#f59e0b] text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR</button>
+                <p class="text-[10px] text-neutral-500 text-center leading-relaxed mt-2">Fuente: Adaptacion de Muscaritoli M, 2021. ESPEN Practical Guideline: Clinical nutrition in cancer, 2021.</p>
+            </div>
+            <div id="content-resultados-onco" class="hidden flex-col items-center justify-center py-20 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: QUEMADOS -->
+    <div id="view-quemados" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Quemados</h2><p class="text-xs text-[#f59e0b] font-bold tracking-[0.2em] uppercase">Adulto</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="flame" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-6 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-quemados" onclick="switchFormTab('datos', 'quemados')" class="flex-1 bg-[#f59e0b] text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-quemados" onclick="switchFormTab('resultados', 'quemados')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-quemados" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <label class="text-xs font-bold text-[#f59e0b] mb-1 block uppercase tracking-wider text-center">Selecciona Formula</label>
+                <div class="flex flex-col gap-3 mb-6">
+                    <div id="btn-form-hb" onclick="selectQuemadosFormula('hb')" class="cursor-pointer bg-[#f59e0b] text-neutral-950 p-5 rounded-[1.5rem] flex items-center justify-center transition-all shadow-[0_5px_20px_-5px_rgba(245,158,11,0.4)] border border-[#f59e0b] text-center hover:scale-[1.02]"><span class="font-extrabold text-base tracking-wide uppercase">Harris-Benedict Modificado</span></div>
+                    <div id="btn-form-toronto" onclick="selectQuemadosFormula('toronto')" class="cursor-pointer bg-neutral-900/60 border border-white/5 text-neutral-500 p-5 rounded-[1.5rem] flex items-center justify-center transition-all hover:bg-neutral-800 hover:text-white backdrop-blur-md text-center hover:scale-[1.02]"><span class="font-bold text-base tracking-wide uppercase">Formula de Toronto</span></div>
+                </div>
+                <div id="form-hb" class="space-y-5 block">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div id="btn-hombre-quemados" onclick="selectGender('hombre', 'quemados')" class="cursor-pointer bg-[#f59e0b] text-neutral-950 p-4 rounded-[2rem] flex flex-col items-center justify-center gap-2 transition-all hover:scale-105 shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] border border-[#f59e0b]"><i data-lucide="user" class="w-6 h-6"></i><span class="font-extrabold tracking-wide uppercase text-sm">Hombre</span></div>
+                        <div id="btn-mujer-quemados" onclick="selectGender('mujer', 'quemados')" class="cursor-pointer bg-neutral-900/60 border border-white/5 text-neutral-500 p-4 rounded-[2rem] flex flex-col items-center justify-center gap-2 transition-all hover:bg-neutral-800 hover:text-white backdrop-blur-md"><i data-lucide="user" class="w-6 h-6"></i><span class="font-bold tracking-wide uppercase text-sm">Mujer</span></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Edad (Anos)</label><input type="number" id="hb-edad" placeholder="0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                        <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Peso (KG)</label><input type="number" id="hb-peso" placeholder="0.0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                        <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all col-span-2 md:col-span-1"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Talla (CM)</label><input type="number" id="hb-talla" placeholder="0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    </div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md transition-all relative z-30">
+                        <label class="text-xs font-bold text-[#f59e0b] mb-4 block uppercase tracking-wider text-center">Factores de Estres y Actividad</label>
+                        <div class="flex flex-col gap-4">
+                            <div id="wrapper-fa" class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 transition-all relative">
+                                <label class="text-[10px] font-bold text-neutral-500 mb-2 block uppercase">Factor de Actividad</label>
+                                <div id="container-fa"><button type="button" onclick="toggleDropdown('fa')" class="w-full bg-transparent text-sm font-bold text-white outline-none flex items-center justify-between cursor-pointer focus:outline-none"><span id="text-fa" class="text-neutral-500 truncate pr-2 text-left">Seleccione...</span><i data-lucide="chevron-down" id="icon-fa" class="w-4 h-4 text-neutral-400 transition-transform duration-300"></i></button><ul id="menu-fa" class="w-full mt-3 bg-neutral-900/95 border border-white/10 rounded-xl shadow-2xl backdrop-blur-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 custom-scrollbar max-h-48 overflow-y-auto"></ul></div>
+                            </div>
+                            <div id="wrapper-fl" class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 transition-all relative z-20">
+                                <label class="text-[10px] font-bold text-neutral-500 mb-2 block uppercase">Factor de Estres (Lesion)</label>
+                                <div id="container-fl"><button type="button" onclick="toggleDropdown('fl')" class="w-full bg-transparent text-sm font-bold text-white outline-none flex items-center justify-between cursor-pointer focus:outline-none"><span id="text-fl" class="text-neutral-500 truncate pr-2 text-left">Seleccione...</span><i data-lucide="chevron-down" id="icon-fl" class="w-4 h-4 text-neutral-400 transition-transform duration-300"></i></button><ul id="menu-fl" class="w-full mt-3 bg-neutral-900/95 border border-white/10 rounded-xl shadow-2xl backdrop-blur-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 custom-scrollbar max-h-56 overflow-y-auto"></ul></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="form-toronto" class="space-y-4 hidden">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] focus-within:border-cyan-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">SQC (%)</label><input type="number" id="toronto-sqc" placeholder="0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                        <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] focus-within:border-cyan-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Kcal ingeridas (24hr)</label><input type="number" id="toronto-kcal" placeholder="0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                        <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] focus-within:border-cyan-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Temperatura (C)</label><input type="number" id="toronto-temp" placeholder="37.0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                        <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] focus-within:border-cyan-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Dias post quemadura</label><input type="number" id="toronto-dias" placeholder="0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    </div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] focus-within:border-cyan-400/50 transition-all"><label class="text-[10px] font-bold text-[#f59e0b] mb-1 block uppercase tracking-wider">Resultado Harris B. (Sin factores)</label><input type="number" id="toronto-hb" placeholder="0.0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                </div>
+                <button onclick="calcularQuemados()" class="w-full mt-8 bg-[#f59e0b] text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR</button>
+            </div>
+            <div id="content-resultados-quemados" class="hidden flex-col items-center justify-center py-20 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: VENTILACION MECANICA -->
+    <div id="view-ventilacion" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Ventilacion Mec.</h2><p class="text-xs text-cyan-400 font-bold tracking-[0.2em] uppercase">Paciente Critico</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="wind" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-6 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-vent" onclick="switchFormTab('datos', 'vent')" class="flex-1 bg-cyan-400 text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-vent" onclick="switchFormTab('resultados', 'vent')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-vent" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <label class="text-xs font-bold text-cyan-400 mb-1 block uppercase tracking-wider text-center">Selecciona Formula (Penn State)</label>
+                <div class="flex flex-col gap-3 mb-6">
+                    <div id="btn-form-ps2004" onclick="selectVentilacionFormula('ps2004')" class="cursor-pointer bg-cyan-400 text-neutral-950 p-5 rounded-[1.5rem] flex items-center justify-center transition-all shadow-[0_5px_20px_-5px_rgba(34,211,238,0.4)] border border-cyan-400 text-center hover:scale-[1.02]"><span class="font-extrabold text-base tracking-wide uppercase">Penn State 2004</span></div>
+                    <div id="btn-form-ps60" onclick="selectVentilacionFormula('ps60')" class="cursor-pointer bg-neutral-900/60 border border-white/5 text-neutral-500 p-5 rounded-[1.5rem] flex flex-col items-center justify-center transition-all hover:bg-neutral-800 hover:text-white backdrop-blur-md text-center hover:scale-[1.02]"><span class="font-bold text-base tracking-wide uppercase">Penn State (>60 anos)</span><span class="text-[10px] uppercase tracking-wider mt-1 opacity-70">Para IMC > 30 kg/m2</span></div>
+                </div>
+                <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md transition-all relative">
+                    <label class="text-xs font-bold text-cyan-400 mb-4 block uppercase tracking-wider text-center">Parametros del Paciente</label>
+                    <div class="space-y-4">
+                        <div class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 focus-within:border-cyan-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Resultado Mifflin (Kcal)</label><input type="number" id="vent-mifflin" placeholder="0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 focus-within:border-cyan-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">T. Max 24hrs (C)</label><input type="number" id="vent-tmax" placeholder="37.5" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                            <div class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 focus-within:border-cyan-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Vent. Minuto (VE) L/min</label><input type="number" id="vent-ve" placeholder="5.0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="calcularVentilacion()" class="w-full mt-8 bg-cyan-400 text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(34,211,238,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR</button>
+            </div>
+            <div id="content-resultados-vent" class="hidden flex-col items-center justify-center py-10 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: PEDIATRIA (Z-SCORE) -->
+    <div id="view-pediatrico" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Pediatria</h2><p class="text-xs text-[#f59e0b] font-bold tracking-[0.2em] uppercase">Calculadora Z-Score</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="baby" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-6 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-ped" onclick="switchFormTab('datos', 'ped')" class="flex-1 bg-[#f59e0b] text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-ped" onclick="switchFormTab('resultados', 'ped')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-ped" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div id="wrapper-ped-ind" class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md transition-all relative z-40">
+                    <label class="text-xs font-bold text-[#f59e0b] mb-2 flex items-center gap-2 uppercase tracking-wider"><i data-lucide="bar-chart-2" class="w-4 h-4"></i>Indicador</label>
+                    <div id="container-ped-ind">
+                        <button type="button" onclick="toggleDropdown('ped-ind')" class="w-full bg-transparent text-xl font-bold text-white outline-none flex items-center justify-between cursor-pointer focus:outline-none"><span id="text-ped-ind" class="text-neutral-500 text-left">Seleccione...</span><i data-lucide="chevron-down" id="icon-ped-ind" class="w-6 h-6 text-neutral-400 transition-transform duration-300"></i></button>
+                        <ul id="menu-ped-ind" class="w-full mt-4 bg-neutral-900/95 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 custom-scrollbar max-h-56 overflow-y-auto">
+                            <li onclick="selectPediatricoIndicador('te', 'Talla para la Edad (T/E)')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">Talla para la Edad (T/E)</li>
+                            <li onclick="selectPediatricoIndicador('pe', 'Peso para la Edad (P/E)')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">Peso para la Edad (P/E)</li>
+                            <li onclick="selectPediatricoIndicador('pt', 'Peso para la Talla (P/T)')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">Peso para la Talla (P/T)</li>
+                            <li onclick="selectPediatricoIndicador('imce', 'IMC para la Edad (IMC/E)')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors">IMC para la Edad (IMC/E)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div id="btn-hombre-ped" onclick="selectGender('hombre', 'ped')" class="cursor-pointer bg-[#f59e0b] text-neutral-950 p-4 md:p-6 rounded-[2rem] flex flex-col items-center justify-center gap-2 md:gap-3 transition-all hover:scale-105 shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] border border-[#f59e0b]"><i data-lucide="user" class="w-6 h-6 md:w-8 md:h-8"></i><span class="font-extrabold tracking-wide uppercase text-sm">Hombre</span></div>
+                    <div id="btn-mujer-ped" onclick="selectGender('mujer', 'ped')" class="cursor-pointer bg-neutral-900/60 border border-white/5 text-neutral-500 p-4 md:p-6 rounded-[2rem] flex flex-col items-center justify-center gap-2 md:gap-3 transition-all hover:bg-neutral-800 hover:text-white backdrop-blur-md"><i data-lucide="user" class="w-6 h-6 md:w-8 md:h-8"></i><span class="font-bold tracking-wide uppercase text-sm">Mujer</span></div>
+                </div>
+                <div id="ped-dynamic-inputs" class="space-y-4 hidden">
+                    <div id="input-group-edad" class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md transition-all">
+                        <label class="text-xs font-bold text-[#f59e0b] mb-4 block uppercase tracking-wider text-center">Edad Exacta</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 focus-within:border-[#f59e0b]/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Anos</label><input type="number" id="ped-edad-y" placeholder="0" min="0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                            <div class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 focus-within:border-[#f59e0b]/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Meses</label><input type="number" id="ped-edad-m" placeholder="0" min="0" max="11" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                            <div class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 focus-within:border-[#f59e0b]/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Dias</label><input type="number" id="ped-edad-d" placeholder="0" min="0" max="30" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                        </div>
+                        <p id="ped-edad-evaluada" class="text-[10px] text-[#f59e0b]/70 font-bold mt-3 text-center uppercase tracking-wider hidden"></p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div id="input-group-peso" class="col-span-2 bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 transition-all"><label class="text-xs font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Peso (KG)</label><input type="number" id="ped-peso" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                        <div id="input-group-talla" class="col-span-2 bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 transition-all"><label class="text-xs font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Talla (CM)</label><input type="number" id="ped-talla" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                        <div id="input-group-imc" class="col-span-2 bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 transition-all"><label class="text-xs font-bold text-neutral-500 mb-1 block uppercase tracking-wider">IMC</label><input type="number" id="ped-imc" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    </div>
+                </div>
+                <button id="btn-calcular-ped" onclick="calcularPediatrico()" class="hidden w-full mt-8 bg-[#f59e0b] text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] flex items-center justify-center gap-3"><i data-lucide="activity" class="w-6 h-6"></i>CALCULAR Z-SCORE</button>
+            </div>
+            <div id="content-resultados-ped" class="hidden flex-col items-center justify-center py-10 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: PNAC -->
+    <div id="view-pnac" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Entrega PNAC</h2><p class="text-xs text-[#f59e0b] font-bold tracking-[0.2em] uppercase">Pediatrico</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="package" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-6 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-pnac" onclick="switchFormTab('datos', 'pnac')" class="flex-1 bg-[#f59e0b] text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-pnac" onclick="switchFormTab('resultados', 'pnac')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-pnac" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 transition-all"><label class="text-xs font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Peso del Lactante (KG)</label><input type="number" id="pnac-peso" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                <div id="wrapper-pnac-lactancia" class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md transition-all relative z-[60]">
+                    <label class="text-[10px] font-bold text-neutral-500 mb-2 block uppercase">Tipo de Lactancia</label>
+                    <div id="container-pnac-lactancia"><button type="button" onclick="toggleDropdown('pnac-lactancia')" class="w-full bg-transparent text-xl font-bold text-white outline-none flex items-center justify-between cursor-pointer focus:outline-none"><span id="text-pnac-lactancia" class="text-neutral-500 text-left">Seleccione...</span><i data-lucide="chevron-down" id="icon-pnac-lactancia" class="w-6 h-6 text-neutral-400 transition-transform duration-300"></i></button><ul id="menu-pnac-lactancia" class="w-full mt-4 bg-neutral-900/95 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 custom-scrollbar max-h-56 overflow-y-auto"><li onclick="selectPNACLactancia('fe', 'Formula Exclusiva (FE)')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">Formula Exclusiva (FE)</li><li onclick="selectPNACLactancia('lmp', 'Lactancia M. Predominante (LMP)')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">Lactancia M. Predominante (LMP)</li><li onclick="selectPNACLactancia('ac', 'Alimentacion Complementaria (AC)')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors">Alimentacion Complementaria (AC)</li></ul></div>
+                </div>
+                <div id="wrapper-pnac-cc" class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md transition-all relative z-50">
+                    <label class="text-[10px] font-bold text-neutral-500 mb-2 block uppercase">Requerimiento Hidrico (CC/Dia)</label>
+                    <div id="container-pnac-cc"><button type="button" onclick="toggleDropdown('pnac-cc')" class="w-full bg-transparent text-xl font-bold text-white outline-none flex items-center justify-between cursor-pointer focus:outline-none"><span id="text-pnac-cc" class="text-neutral-500 text-left">Seleccione cc...</span><i data-lucide="chevron-down" id="icon-pnac-cc" class="w-6 h-6 text-neutral-400 transition-transform duration-300"></i></button><ul id="menu-pnac-cc" class="w-full mt-4 bg-neutral-900/95 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 custom-scrollbar max-h-56 overflow-y-auto"><li onclick="selectPNAC('cc', 140, '140 cc')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">140 cc</li><li onclick="selectPNAC('cc', 150, '150 cc')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">150 cc</li><li onclick="selectPNAC('cc', 160, '160 cc')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors">160 cc</li></ul></div>
+                </div>
+                <div id="wrapper-pnac-tomas" class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md transition-all relative z-40">
+                    <label class="text-[10px] font-bold text-neutral-500 mb-2 block uppercase">Cantidad de Tomas al Dia</label>
+                    <div id="container-pnac-tomas"><button type="button" onclick="toggleDropdown('pnac-tomas')" class="w-full bg-transparent text-xl font-bold text-white outline-none flex items-center justify-between cursor-pointer focus:outline-none"><span id="text-pnac-tomas" class="text-neutral-500 text-left">Seleccione tomas...</span><i data-lucide="chevron-down" id="icon-pnac-tomas" class="w-6 h-6 text-neutral-400 transition-transform duration-300"></i></button><ul id="menu-pnac-tomas" class="w-full mt-4 bg-neutral-900/95 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 custom-scrollbar max-h-56 overflow-y-auto"><li onclick="selectPNAC('tomas', 5, '5 Tomas al dia')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">5 Tomas al dia</li><li onclick="selectPNAC('tomas', 6, '6 Tomas al dia')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">6 Tomas al dia</li><li onclick="selectPNAC('tomas', 7, '7 Tomas al dia')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">7 Tomas al dia</li><li onclick="selectPNAC('tomas', 8, '8 Tomas al dia')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors">8 Tomas al dia</li></ul></div>
+                </div>
+                <div id="wrapper-pnac-tomas-formula" class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 transition-all relative z-30 hidden"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Tomas de formula al dia</label><input type="number" id="pnac-tomas-formula" placeholder="Ej: 2" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Gramos por Envase (Tarro/Bolsa)</label><input type="number" id="pnac-tarro" placeholder="Ej: 900" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                <button onclick="calcularPNAC()" class="w-full mt-8 bg-[#f59e0b] text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR</button>
+            </div>
+            <div id="content-resultados-pnac" class="hidden flex-col items-center justify-center py-10 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: EMBARAZADAS (DIAGNOSTICO) -->
+    <div id="view-embarazadas" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Diagnostico</h2><p class="text-xs text-rose-400 font-bold tracking-[0.2em] uppercase">Embarazadas</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="heart" class="w-5 h-5 text-rose-400"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-emb" onclick="switchFormTab('datos', 'emb')" class="flex-1 bg-rose-400 text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-emb" onclick="switchFormTab('resultados', 'emb')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-emb" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-rose-400/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-xs font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Talla (CM)</label><input type="number" id="emb-talla" placeholder="0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-rose-400/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-xs font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Sem. Gestacional</label><input type="number" id="emb-semana" placeholder="6 - 40" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                </div>
+                <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md transition-all relative">
+                    <label class="text-xs font-bold text-rose-400 mb-4 block uppercase tracking-wider text-center">Registro de Peso</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 focus-within:border-rose-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Pregestacional (KG)</label><input type="number" id="emb-peso-pre" placeholder="0.0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                        <div class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 focus-within:border-rose-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Gestacional Actual (KG)</label><input type="number" id="emb-peso-gest" placeholder="0.0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    </div>
+                </div>
+                <button onclick="calcularEmbarazadaDiag()" class="w-full mt-8 bg-rose-400 text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(251,113,133,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR DIAGNOSTICO</button>
+            </div>
+            <div id="content-resultados-emb" class="hidden flex-col items-center justify-center py-6 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: EMBARAZADAS (INCREMENTO) -->
+    <div id="view-embarazadas-inc" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Incremento</h2><p class="text-xs text-rose-400 font-bold tracking-[0.2em] uppercase">Embarazadas</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="trending-up" class="w-5 h-5 text-rose-400"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-emb-inc" onclick="switchFormTab('datos', 'emb-inc')" class="flex-1 bg-rose-400 text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-emb-inc" onclick="switchFormTab('resultados', 'emb-inc')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-emb-inc" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div id="wrapper-estado-inc" class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md transition-all relative z-40">
+                    <label class="text-xs font-bold text-rose-400 mb-3 flex items-center gap-2 uppercase tracking-wider"><i data-lucide="activity" class="w-4 h-4"></i>Estado Nutricional Inicial</label>
+                    <div id="container-estado-inc">
+                        <button type="button" onclick="toggleDropdown('estado-inc')" class="w-full bg-transparent text-xl font-bold text-white outline-none flex items-center justify-between cursor-pointer focus:outline-none"><span id="text-estado-inc" class="text-neutral-500 text-left">Seleccione estado...</span><i data-lucide="chevron-down" id="icon-estado-inc" class="w-6 h-6 text-neutral-400 transition-transform duration-300"></i></button>
+                        <ul id="menu-estado-inc" class="w-full mt-4 bg-neutral-900/95 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 custom-scrollbar max-h-56 overflow-y-auto">
+                            <li onclick="selectOptionIncEmb('bajo', 'Bajo Peso')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-rose-400 hover:text-neutral-950 transition-colors border-b border-white/5">Bajo Peso</li>
+                            <li onclick="selectOptionIncEmb('normal', 'Normal')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-rose-400 hover:text-neutral-950 transition-colors border-b border-white/5">Normal</li>
+                            <li onclick="selectOptionIncEmb('sobrepeso', 'Sobrepeso')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-rose-400 hover:text-neutral-950 transition-colors border-b border-white/5">Sobrepeso</li>
+                            <li onclick="selectOptionIncEmb('obesidad', 'Obesidad')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-rose-400 hover:text-neutral-950 transition-colors">Obesidad</li>
+                        </ul>
+                    </div>
+                    <div id="dynamic-inc-container" class="hidden mt-6 animate-fade-in border-t border-white/5 pt-5 relative z-10">
+                        <p class="text-xs text-neutral-400 mb-3 uppercase tracking-wider font-bold">Incremento de Peso Semanal Esperado (g)</p>
+                        <div id="inc-buttons" class="flex gap-3 overflow-x-auto pb-2 no-scrollbar"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] backdrop-blur-md focus-within:border-rose-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Peso Pregestacional (KG)</label><input type="number" id="inc-peso-pre" placeholder="0.0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] backdrop-blur-md focus-within:border-rose-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Peso Actual (KG)</label><input type="number" id="inc-peso-act" placeholder="0.0" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] backdrop-blur-md focus-within:border-rose-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Semana Actual</label><input type="number" id="inc-sem-act" placeholder="Ej: 14" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-4 rounded-[1.5rem] backdrop-blur-md focus-within:border-rose-400/50 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase">Proximo Control (Sem)</label><input type="number" id="inc-sem-prox" placeholder="Ej: 18" class="w-full bg-transparent text-2xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                </div>
+                <button onclick="calcularIncrementoEmb()" class="w-full mt-8 bg-rose-400 text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(251,113,133,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR INCREMENTO</button>
+            </div>
+            <div id="content-resultados-emb-inc" class="hidden flex-col items-center justify-center py-6 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: HARRIS-BENEDICT -->
+    <div id="view-harris" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Harris-Benedict</h2><p class="text-xs text-[#f59e0b] font-bold tracking-[0.2em] uppercase">Estado Hospitalario</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="heart-pulse" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-harris" onclick="switchFormTab('datos', 'harris')" class="flex-1 bg-[#f59e0b] text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-harris" onclick="switchFormTab('resultados', 'harris')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-harris" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="grid grid-cols-2 gap-4">
+                    <div id="btn-hombre-harris" onclick="selectGender('hombre', 'harris')" class="cursor-pointer bg-[#f59e0b] text-neutral-950 p-6 rounded-[2rem] flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] border border-[#f59e0b]"><i data-lucide="user" class="w-8 h-8"></i><span class="font-extrabold tracking-wide uppercase">Hombre</span></div>
+                    <div id="btn-mujer-harris" onclick="selectGender('mujer', 'harris')" class="cursor-pointer bg-neutral-900/60 border border-white/5 text-neutral-500 p-6 rounded-[2rem] flex flex-col items-center justify-center gap-3 transition-all hover:bg-neutral-800 hover:text-white backdrop-blur-md"><i data-lucide="user" class="w-8 h-8"></i><span class="font-bold tracking-wide uppercase">Mujer</span></div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Edad (Anos)</label><input type="number" id="harris-edad" placeholder="0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Peso (KG)</label><input type="number" id="harris-peso" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="col-span-2 bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Talla (CM)</label><input type="number" id="harris-talla" placeholder="0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                </div>
+                <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md transition-all relative z-30">
+                    <label class="text-xs font-bold text-[#f59e0b] mb-4 block uppercase tracking-wider text-center">Factores de Estres y Actividad</label>
+                    <div class="flex flex-col gap-4">
+                        <div id="wrapper-harris-fe" class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 transition-all relative z-20">
+                            <label class="text-[10px] font-bold text-neutral-500 mb-2 block uppercase">Factor de Estres</label>
+                            <div id="container-harris-fe"><button type="button" onclick="toggleDropdown('harris-fe')" class="w-full bg-transparent text-sm font-bold text-white outline-none flex items-center justify-between cursor-pointer focus:outline-none"><span id="text-harris-fe" class="text-neutral-500 truncate pr-2 text-left">Seleccione...</span><i data-lucide="chevron-down" id="icon-harris-fe" class="w-4 h-4 text-neutral-400 transition-transform duration-300"></i></button><ul id="menu-harris-fe" class="w-full mt-3 bg-neutral-900/95 border border-white/10 rounded-xl shadow-2xl backdrop-blur-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 custom-scrollbar max-h-56 overflow-y-auto"></ul></div>
+                        </div>
+                        <div id="wrapper-harris-af" class="bg-neutral-950/50 p-4 rounded-[1.25rem] border border-white/5 transition-all relative">
+                            <label class="text-[10px] font-bold text-neutral-500 mb-2 block uppercase">Factor de Actividad Fisica</label>
+                            <div id="container-harris-af"><button type="button" onclick="toggleDropdown('harris-af')" class="w-full bg-transparent text-sm font-bold text-white outline-none flex items-center justify-between cursor-pointer focus:outline-none"><span id="text-harris-af" class="text-neutral-500 truncate pr-2 text-left">Seleccione...</span><i data-lucide="chevron-down" id="icon-harris-af" class="w-4 h-4 text-neutral-400 transition-transform duration-300"></i></button><ul id="menu-harris-af" class="w-full mt-3 bg-neutral-900/95 border border-white/10 rounded-xl shadow-2xl backdrop-blur-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 custom-scrollbar max-h-48 overflow-y-auto"></ul></div>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="calcularHarrisBenedict()" class="w-full mt-8 bg-[#f59e0b] text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR</button>
+            </div>
+            <div id="content-resultados-harris" class="hidden flex-col items-center justify-center py-10 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: COMPOSICION CORPORAL -->
+    <div id="view-compcorp" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Composicion Corporal</h2><p class="text-xs text-[#f59e0b] font-bold tracking-[0.2em] uppercase">Antropometrico</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="ruler" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-compcorp" onclick="switchFormTab('datos', 'compcorp')" class="flex-1 bg-[#f59e0b] text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-compcorp" onclick="switchFormTab('resultados', 'compcorp')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-compcorp" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Circunferencia Braquial (CM)</label><input type="number" id="cc-cb" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Pliegue Bicipital (MM)</label><input type="number" id="cc-pb" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Pliegue Tricipital (MM)</label><input type="number" id="cc-pt" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                </div>
+                <button onclick="calcularCompCorp()" class="w-full mt-8 bg-[#f59e0b] text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR</button>
+            </div>
+            <div id="content-resultados-compcorp" class="hidden flex-col items-center justify-center py-10 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: IMC -->
+    <div id="view-imc" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Calculo de IMC</h2><p class="text-xs text-[#f59e0b] font-bold tracking-[0.2em] uppercase">Antropometrico</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="scale" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-imc" onclick="switchFormTab('datos', 'imc')" class="flex-1 bg-[#f59e0b] text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-imc" onclick="switchFormTab('resultados', 'imc')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-imc" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <button id="btn-imc-adulto" onclick="selectIMCAge('adulto')" class="bg-[#f59e0b] text-neutral-950 py-4 rounded-2xl border border-white/5 flex flex-col items-center justify-center gap-2 transition-all shadow-md"><i data-lucide="user" class="w-6 h-6"></i><span class="font-extrabold text-sm tracking-wide uppercase">Adulto</span></button>
+                    <button id="btn-imc-mayor" onclick="selectIMCAge('mayor')" class="bg-neutral-900/60 text-white hover:bg-white/5 py-4 rounded-2xl border border-white/5 flex flex-col items-center justify-center gap-2 transition-all"><i data-lucide="user-plus" class="w-6 h-6 text-neutral-400"></i><span class="font-bold text-sm tracking-wide uppercase text-neutral-400">Persona Mayor</span></button>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Talla (M)</label><input type="number" id="imc-talla" placeholder="0.00" step="0.01" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Peso (KG)</label><input type="number" id="imc-peso" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                </div>
+                <button onclick="calcularIMC()" class="w-full mt-8 bg-[#f59e0b] text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR IMC</button>
+                <div class="mt-8 text-center text-[10px] text-neutral-500 font-medium px-4">Fuente: Clasificacion OMS del indice de Masa Corporal para personas adultas menores y mayores de 65 años.</div>
+            </div>
+            <div id="content-resultados-imc" class="hidden flex-col items-center justify-center py-10 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: PESO AJUSTADO -->
+    <div id="view-peso-ajustado" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Peso Ajustado</h2><p class="text-xs text-[#f59e0b] font-bold tracking-[0.2em] uppercase">Antropometrico</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="calculator" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-peso-ajustado" onclick="switchFormTab('datos', 'peso-ajustado')" class="flex-1 bg-[#f59e0b] text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-peso-ajustado" onclick="switchFormTab('resultados', 'peso-ajustado')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-peso-ajustado" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Peso Actual (KG)</label><input type="number" id="pa-peso-actual" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Peso Ideal (KG)</label><input type="number" id="pa-peso-ideal" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                </div>
+                <button onclick="calcularPesoAjustado()" class="w-full mt-8 bg-[#f59e0b] text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR</button>
+            </div>
+            <div id="content-resultados-peso-ajustado" class="hidden flex-col items-center justify-center py-10 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: PERDIDA DE PESO -->
+    <div id="view-perdida-peso" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">% Perdida Peso</h2><p class="text-xs text-[#f59e0b] font-bold tracking-[0.2em] uppercase">Antropometrico</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="trending-down" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-perdida-peso" onclick="switchFormTab('datos', 'perdida-peso')" class="flex-1 bg-[#f59e0b] text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-perdida-peso" onclick="switchFormTab('resultados', 'perdida-peso')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-perdida-peso" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Peso Habitual (KG)</label><input type="number" id="pp-peso-habitual" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Peso Actual (KG)</label><input type="number" id="pp-peso-actual" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                </div>
+                <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md transition-all relative z-40">
+                    <label class="text-xs font-bold text-[#f59e0b] mb-2 flex items-center gap-2 uppercase tracking-wider"><i data-lucide="clock" class="w-4 h-4"></i>Tiempo de Evaluacion</label>
+                    <div id="container-pp-tiempo">
+                        <button type="button" onclick="toggleDropdown('pp-tiempo')" class="w-full bg-transparent text-xl font-bold text-white outline-none flex items-center justify-between cursor-pointer focus:outline-none"><span id="text-pp-tiempo" class="text-neutral-500 text-left">Seleccione...</span><i data-lucide="chevron-down" id="icon-pp-tiempo" class="w-6 h-6 text-neutral-400 transition-transform duration-300"></i></button>
+                        <ul id="menu-pp-tiempo" class="w-full mt-4 bg-neutral-900/95 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 custom-scrollbar max-h-56 overflow-y-auto">
+                            <li onclick="selectOptionPPTiempo('1_mes', '1 Mes')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">1 Mes</li>
+                            <li onclick="selectOptionPPTiempo('2_meses', '2 Meses')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">2 Meses</li>
+                            <li onclick="selectOptionPPTiempo('3_meses', '3 Meses')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">3 Meses</li>
+                            <li onclick="selectOptionPPTiempo('4_meses', '4 Meses')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">4 Meses</li>
+                            <li onclick="selectOptionPPTiempo('5_meses', '5 Meses')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors border-b border-white/5">5 Meses</li>
+                            <li onclick="selectOptionPPTiempo('6_meses', '6 Meses')" class="px-5 py-4 text-white font-bold cursor-pointer hover:bg-[#f59e0b] hover:text-neutral-950 transition-colors">6 Meses</li>
+                        </ul>
+                    </div>
+                </div>
+                <button onclick="calcularPerdidaPeso()" class="w-full mt-8 bg-[#f59e0b] text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR</button>
+            </div>
+            <div id="content-resultados-perdida-peso" class="hidden flex-col items-center justify-center py-10 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- VISTA: TALLA ESTIMADA -->
+    <div id="view-talla-est" class="hidden-view min-h-screen text-white p-6 md:p-8 relative w-full transition-opacity duration-500 z-10 pb-20">
+        <div class="max-w-xl mx-auto relative z-10 flex flex-col h-full">
+            <header class="flex items-center justify-between mb-8 animate-fade-in">
+                <button onclick="navigateTo('dashboard')" class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 hover:bg-white/10 transition-colors focus:outline-none backdrop-blur-md"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+                <div class="text-center"><h2 class="text-2xl font-extrabold tracking-tight">Talla Estimada</h2><p class="text-xs text-[#f59e0b] font-bold tracking-[0.2em] uppercase">Antropometrico</p></div>
+                <div class="w-12 h-12 flex items-center justify-center rounded-full bg-neutral-900/60 border border-white/10 text-neutral-400 backdrop-blur-md"><i data-lucide="ruler" class="w-5 h-5"></i></div>
+            </header>
+            <div class="flex bg-neutral-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md mb-8 animate-fade-in" style="animation-delay: 0.1s;">
+                <button id="tab-form-datos-talla-est" onclick="switchFormTab('datos', 'talla-est')" class="flex-1 bg-[#f59e0b] text-neutral-950 rounded-full py-3.5 font-extrabold text-sm tracking-widest transition-all shadow-md">1. DATOS</button>
+                <button id="tab-form-resultados-talla-est" onclick="switchFormTab('resultados', 'talla-est')" class="flex-1 text-neutral-500 hover:text-white rounded-full py-3.5 font-bold text-sm tracking-widest transition-all">2. RESULTADOS</button>
+            </div>
+            <div id="content-datos-talla-est" class="space-y-5 animate-fade-in" style="animation-delay: 0.2s;">
+                <div class="grid grid-cols-2 gap-4">
+                    <div id="btn-hombre-talla-est" onclick="selectGender('hombre', 'talla-est')" class="cursor-pointer bg-[#f59e0b] text-neutral-950 p-6 rounded-[2rem] flex flex-col items-center justify-center gap-3 transition-all hover:scale-105 shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] border border-[#f59e0b]"><i data-lucide="user" class="w-8 h-8"></i><span class="font-extrabold tracking-wide uppercase">Hombre</span></div>
+                    <div id="btn-mujer-talla-est" onclick="selectGender('mujer', 'talla-est')" class="cursor-pointer bg-neutral-900/60 border border-white/5 text-neutral-500 p-6 rounded-[2rem] flex flex-col items-center justify-center gap-3 transition-all hover:bg-neutral-800 hover:text-white backdrop-blur-md"><i data-lucide="user" class="w-8 h-8"></i><span class="font-bold tracking-wide uppercase">Mujer</span></div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">CAR (CM)</label><input type="number" id="test-car" placeholder="0.0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                    <div class="bg-neutral-900/60 border border-white/5 p-5 rounded-[2rem] backdrop-blur-md focus-within:border-[#f59e0b]/50 focus-within:bg-neutral-900/80 transition-all"><label class="text-[10px] font-bold text-neutral-500 mb-1 block uppercase tracking-wider">Edad (Anos)</label><input type="number" id="test-edad" placeholder="0" class="w-full bg-transparent text-3xl font-extrabold text-white outline-none placeholder-neutral-700" /></div>
+                </div>
+                <button onclick="calcularTallaEstimada()" class="w-full mt-8 bg-[#f59e0b] text-neutral-950 rounded-[2rem] py-5 font-extrabold text-xl tracking-wide hover:scale-[1.02] transition-all shadow-[0_10px_30px_-10px_rgba(245,158,11,0.4)] flex items-center justify-center gap-3"><i data-lucide="calculator" class="w-6 h-6"></i>CALCULAR</button>
+            </div>
+            <div id="content-resultados-talla-est" class="hidden flex-col items-center justify-center py-10 text-center animate-fade-in space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- JavaScript Externo -->
+    <script src="script.js"></script>
+</body>
+</html>
